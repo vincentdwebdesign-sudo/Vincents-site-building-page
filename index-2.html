@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple website builder with photo uploads and GitHub-ready exports.">
+  <title>Mellow Web Forge — Website Builder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span> Mellow <b>Web Forge</b></a>
+    <div class="top-actions">
+      <span class="status"><i></i> Your work stays in this browser</span>
+      <button class="button button-primary" id="buildTop">Build preview</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="editor">
+      <div class="editor-heading">
+        <div>
+          <p class="eyebrow">SITE STUDIO</p>
+          <h1>Build your website</h1>
+          <p class="muted">Add your details, choose a look, and upload your own photos.</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2><span>01</span> Your business</h2>
+        <label for="siteName">Business / website name</label>
+        <input id="siteName" value="Your Business Name" maxlength="70">
+        <label for="tagline">Headline</label>
+        <input id="tagline" value="Good work. Great people.">
+        <label for="description">Short description</label>
+        <textarea id="description" rows="3">Tell visitors what you do, who you help, and what makes your business a great choice.</textarea>
+        <label for="about">About your business</label>
+        <textarea id="about" rows="4">We believe in doing things the right way. Our team is here to provide friendly, dependable service and make every project a great experience.</textarea>
+        <label for="serviceList">Services (separate each with a comma)</label>
+        <input id="serviceList" value="Service One, Service Two, Service Three">
+        <label for="contact">Contact details</label>
+        <input id="contact" value="Call us today · (808) 555-0100">
+        <label for="buttonText">Button text</label>
+        <input id="buttonText" value="Get in touch">
+      </section>
+
+      <section class="panel">
+        <h2><span>02</span> Style your site</h2>
+        <label for="theme">Website style</label>
+        <select id="theme">
+          <option value="clean">Clean & modern</option>
+          <option value="bold">Bold & confident</option>
+          <option value="warm">Warm & welcoming</option>
+          <option value="minimal">Minimal & elegant</option>
+        </select>
+        <div class="color-row">
+          <div><label for="accent">Accent color</label><input id="accent" type="color" value="#6b7c63"></div>
+          <div><label for="background">Background</label><input id="background" type="color" value="#f7f7f2"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title-row">
+          <h2><span>03</span> Your photos</h2>
+          <span class="photo-count" id="photoCount">0 photos</span>
+        </div>
+        <p class="muted small">Upload photos of your work, team, products, or business. They will appear in your website preview and be included when you export.</p>
+        <label class="upload-zone" for="photoInput">
+          <span class="upload-icon">＋</span>
+          <strong>Add photos</strong>
+          <small>Choose JPG, PNG, GIF, or WebP images</small>
+          <input id="photoInput" type="file" accept="image/*" multiple hidden>
+        </label>
+        <div id="photoGrid" class="photo-grid"></div>
+      </section>
+
+      <section class="panel">
+        <h2><span>04</span> Generate & export</h2>
+        <p class="muted small">Build your preview, then download the website files. Upload the files to the root of your GitHub repository.</p>
+        <button class="button button-primary full" id="buildButton">Build my website</button>
+        <div class="export-list">
+          <button class="button button-outline full" id="downloadHtml">Download index.html</button>
+          <button class="button button-outline full" id="downloadCss">Download styles.css</button>
+          <button class="button button-outline full" id="downloadJs">Download script.js</button>
+          <button class="button button-outline full" id="downloadReadme">Download README.md</button>
+        </div>
+        <p class="tiny muted">Your uploaded photos are embedded in index.html when exported.</p>
+      </section>
+      <footer class="sidebar-footer">Mellow Web Forge · Made for independent creators</footer>
+    </aside>
+
+    <section class="preview-area">
+      <div class="preview-toolbar">
+        <div><span class="live-dot"></span><strong>Live preview</strong><span class="muted">· Your website</span></div>
+        <div class="device-switch">
+          <button class="device active" data-device="desktop" aria-label="Desktop preview">▰</button>
+          <button class="device" data-device="mobile" aria-label="Mobile preview">▯</button>
+        </div>
+      </div>
+      <div class="browser-frame" id="browserFrame">
+        <div class="browser-bar"><span></span><span></span><span></span><div class="address">your-website.com</div></div>
+        <iframe id="sitePreview" title="Generated website preview"></iframe>
+      </div>
+      <p class="preview-note">Preview updates when you select <b>Build my website</b>.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
